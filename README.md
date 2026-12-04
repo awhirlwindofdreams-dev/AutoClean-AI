@@ -10,6 +10,17 @@ Short English summary: An AI assistant for an auto detailing studio. Built with 
 
 Архитектура
 
+graph TD
+    A[Клиент / Веб-виджет] -->|Задает вопрос| B(Flowise AI: gpt-4o-mini)
+    B -->|Ищет ответ| C[(PostgreSQL + pgvector)]
+    B -->|Вызов инструмента: Передача админу| D(n8n Webhook)
+    D -->|Сохраняет заявку| E[(Data Table: Unanswered_Questions)]
+    D -->|Отправляет сообщение| F[Telegram Bot]
+    F -->|Нажимает кнопку| G(n8n Callback Listener)
+    G -->|Меняет статус на handled| E
+    G -->|Редактирует сообщение| F
+    D -.->|Ждет 30 минут и проверяет статус| E
+
 1. Клиент: веб-виджет (чат Flowise).
 2. Ядро (LLM): Flowise и gpt-4o-mini (через OpenRouter). Модель выбрана из-за стабильной поддержки вызова инструментов (Function Calling).
 3. Эмбеддинги: модель qwen3-embedding-4b.
