@@ -33,6 +33,21 @@ D -.->|Ждет 30 минут и проверяет статус| E
 
 Что реализовано
 
+Демонстрация работы
+(Нажмите на картинку, чтобы увеличить)
+
+| Интерфейс Telegram | Ядро Flowise (RAG) |
+| :---: | :---: |
+| ![Telegram](assets/telegram-demo-1.png) | ![Flowise](assets/flowise-workflow.png) |
+
+| Логика n8n (Основной процесс) | Логика n8n (Слушатель кнопок) |
+| :---: | :---: |
+| ![n8n Main](assets/n8n-escalation-workflow.png) | ![n8n Callback](assets/n8n-callback-listener.png) |
+
+| Интерфейс Telegram (Нажатие) | Интерфейс Telegram (Напоминание) |
+| :---: | :---: |
+| ![Telegram 2](assets/telegram-demo-2.png) | ![Telegram 3](assets/telegram-demo-3.png) |
+
 - RAG-поиск: загрузка PDF-файлов, разбивка на чанки (1000 символов, перекрытие 200), генерация эмбеддингов и поиск по косинусному сходству в pgvector. Возвращаются 4 наиболее релевантных фрагмента.
 - Вызов инструментов (Tool Calling): у модели есть два инструмента:
   1. Поиск в базе знаний (Retriever Tool).
