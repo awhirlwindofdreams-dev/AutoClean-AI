@@ -34,20 +34,21 @@ D -.->|Ждет 30 минут и проверяет статус| E
 Что реализовано
 
 Демонстрация работы
-(Нажмите на картинку, чтобы увеличить)
+*(Нажмите на картинку, чтобы увеличить)*
 
 1. Ядро ИИ (Flowise + RAG)
-| Ядро ИИ (Flowise) |
-| :---: |
-| ![Flowise](assets/flowise-workflow.png) |
+
+![Flowise](assets/flowise-workflow.png)
 
 2. Логика автоматизации (n8n)
+
 | Основной процесс (Эскалация) | Слушатель кнопок (Callback) |
 | :---: | :---: |
 | ![n8n Main](assets/n8n-escalation-workflow.png) | ![n8n Callback](assets/n8n-callback-listener.png) |
 
 3. Интерфейс в Telegram
-| Уведомление с кнопкой | Нажатие кнопки | Напоминание (если не нажали) |
+
+| Уведомление с кнопкой | Нажатие кнопки | Напоминание |
 | :---: | :---: | :---: |
 | ![Telegram 1](assets/telegram-demo-1.png) | ![Telegram 2](assets/telegram-demo-2.png) | ![Telegram 3](assets/telegram-demo-3.png) |
 
