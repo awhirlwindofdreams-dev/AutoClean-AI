@@ -72,24 +72,24 @@ D -.->|Ждет 30 минут и проверяет статус| E
    ```
    
 3. Запуск туннеля Cloudflare (в отдельном окне терминала):
-(Это нужно, чтобы Telegram мог отправлять запросы на ваш локальный n8n)
+   (Это нужно, чтобы Telegram мог отправлять запросы на ваш локальный n8n)
 
     ```bash
     cloudflared tunnel --url http://localhost:5678
     ```
 
 4. Запуск n8n:
-(Вставьте вашу ссылку из шага 3 в переменную WEBHOOK_URL)
+   (Вставьте вашу ссылку из шага 3 в переменную WEBHOOK_URL)
 
-  ```bash
-  docker run -d --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n -e WEBHOOK_URL="https://ВАША-ССЫЛКА.trycloudflare.com" n8nio/n8n
-  ```
+    ```bash
+    docker run -d --name n8n -p 5678:5678 -v n8n_data:/home/node/.n8n -e WEBHOOK_URL="https://ВАША-ССЫЛКА.trycloudflare.com" n8nio/n8n
+    ```
     
 5. Запуск Flowise:
 
-   ```bash
-   docker run -d -p 3000:3000 flowiseai/flowise
-   ```
+    ```bash
+    docker run -d -p 3000:3000 flowiseai/flowise
+    ```
 
 5. Переменные окружения: скопируйте .env.example в .env и заполните своими значениями (токены, пароли).
 
