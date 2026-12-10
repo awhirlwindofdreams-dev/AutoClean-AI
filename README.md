@@ -54,6 +54,10 @@ graph TD
 | :---: | :---: | :---: |
 | ![Telegram 1](assets/telegram-demo-1.png) | ![Telegram 2](assets/telegram-demo-2.png) | ![Telegram 3](assets/telegram-demo-3.png) |
 
+4. Интеграция с CRM (Bitrix24)
+
+![Bitrix24](assets/bitrix24-lead.png)
+
 - RAG-поиск: загрузка PDF-файлов, разбивка на чанки (1000 символов, перекрытие 200), генерация эмбеддингов и поиск по косинусному сходству в pgvector. Возвращаются 4 наиболее релевантных фрагмента.
 - Вызов инструментов (Tool Calling): у модели есть два инструмента:
   1. Поиск в базе знаний (Retriever Tool).
