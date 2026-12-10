@@ -12,15 +12,16 @@ Short English summary: An AI assistant for an auto detailing studio. Built with 
 
 ```mermaid
 graph TD
-A[Клиент / Веб-виджет] -->|Задает вопрос| B(Flowise AI: gpt-4o-mini)
-B -->|Ищет ответ| C[(PostgreSQL + pgvector)]
-B -->|Вызов инструмента: Передача админу| D(n8n Webhook)
-D -->|Сохраняет заявку| E[(Data Table: Unanswered_Questions)]
-D -->|Отправляет сообщение| F[Telegram Bot]
-F -->|Нажимает кнопку| G(n8n Callback Listener)
-G -->|Меняет статус на handled| E
-G -->|Редактирует сообщение| F
-D -.->|Ждет 30 минут и проверяет статус| E
+    A[Клиент / Веб-виджет] -->|Задает вопрос| B(Flowise AI: gpt-4o-mini)
+    B -->|Ищет ответ| C[(PostgreSQL + pgvector)]
+    B -->|Вызов инструмента: Передача админу| D(n8n Webhook)
+    D -->|Сохраняет заявку| E[(Data Table: Unanswered_Questions)]
+    D -->|Отправляет сообщение| F[Telegram Bot]
+    D -->|Создает Лид| H[Bitrix24 CRM]
+    F -->|Нажимает кнопку| G(n8n Callback Listener)
+    G -->|Меняет статус на handled| E
+    G -->|Редактирует сообщение| F
+    D -.->|Ждет 30 минут и проверяет статус| E
 ```
 
 1. Клиент: веб-виджет (чат Flowise).
